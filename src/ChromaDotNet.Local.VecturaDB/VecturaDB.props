@@ -3,10 +3,10 @@
 	     file in the release and its SHA-256 hash, the digest GitHub gives the file. build/check-vecturadb.py checks them against the
 	     release, and writes them again for a new tag. -->
 	<ItemGroup>
-		<VecturaDBExecutable Include="win-x64" ExecutableName="vecturadb.exe" Asset="chroma-windows-x64.exe" Sha256="af240e3f5e2d6e87af0c344775a9d069a2230e3a07424a4175cada886c0eeaf1" />
-		<VecturaDBExecutable Include="linux-x64" ExecutableName="vecturadb" Asset="chroma-linux-x86_64" Sha256="1887fb046a428042a648a3e38b44e74f2e9da33152382ad25a6821ffd7d91323" />
-		<VecturaDBExecutable Include="linux-arm64" ExecutableName="vecturadb" Asset="chroma-linux-aarch64" Sha256="51005f544021edf3faf6a5f2ddd087470a39d1daa5b303eb79f22f4bfb0cd528" />
-		<VecturaDBExecutable Include="osx-x64" ExecutableName="vecturadb" Asset="chroma-macos-x64" Sha256="0310a7c38ebb9ddb39db9fc0826460240c208a0d8b62503a517618567e128c64" />
-		<VecturaDBExecutable Include="osx-arm64" ExecutableName="vecturadb" Asset="chroma-macos-arm64" Sha256="6f7e8307a43f0b098816f4cc8db7a55e26f56fef5bbb104c22709520a1e128ae" />
+		<VecturaDBExecutable Include="win-x64" ExecutableName="vecturadb.exe" Asset="vecturadb-windows-x64.exe" Sha256="acdaab4e0532fb3d55d924f6b63503ccc7ba135ca62d84f674be5113693e4dfe" />
+		<VecturaDBExecutable Include="linux-x64" ExecutableName="vecturadb" Asset="vecturadb-linux-x86_64" Sha256="4e08d50122dfa829e2d655ebe31a6cac9e6baa6c9c52218039b691ff081d6622" />
+		<VecturaDBExecutable Include="linux-arm64" ExecutableName="vecturadb" Asset="vecturadb-linux-aarch64" Sha256="7a94ee8c2eb350d5d9102a8e348e7fe67beea8af4e0d1d4a47bbde52885d361e" />
+		<VecturaDBExecutable Include="osx-x64" ExecutableName="vecturadb" Asset="vecturadb-macos-x64" Sha256="347ec6cfa3336c1f62bd6705906a3c1b6573a3d35a395cc7139007879d69cb5d" />
+		<VecturaDBExecutable Include="osx-arm64" ExecutableName="vecturadb" Asset="vecturadb-macos-arm64" Sha256="0b8d8b7109fbd409149f1eadc6a8ceaa2fa32af1271f26a822cfb1283957af34" />
 	</ItemGroup>
 </Project>

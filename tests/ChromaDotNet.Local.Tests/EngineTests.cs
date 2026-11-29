@@ -64,8 +64,8 @@ public class EngineTests
 			Assert.That(package.Hash(rid), Does.Match("^[0-9a-f]{64}$"), rid);
 		}
 		Assert.That(package.ExecutableName("linux-musl-x64"), Is.Null);
-		// Measured on Windows: Chroma 1.5.9 loads its index again with 206 characters, VecturaDB writes it with 200.
-		Assert.That(package.MaxWindowsDataPathLength, Is.EqualTo(engine == ChromaLocalEngine.ChromaDB ? 206 : 200));
+		// Measured on Windows: Chroma 1.5.9 loads its index again with 206 characters, and VecturaDB writes it with 206.
+		Assert.That(package.MaxWindowsDataPathLength, Is.EqualTo(206));
 	}
 
 	// One DataPath, three starts: Chroma writes it, VecturaDB reads it and writes a collection with sparse vectors, Chroma reads it
