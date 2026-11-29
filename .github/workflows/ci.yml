@@ -196,6 +196,10 @@ jobs:
       - name: The download at the first start of VecturaDB
         timeout-minutes: 10
         run: bash build/download-tests.sh vecturadb
+      # The tests of the client redirect to a server on 127.0.0.2, which the loopback of macOS does not have.
+      - name: The address 127.0.0.2 on macOS
+        if: runner.os == 'macOS'
+        run: sudo ifconfig lo0 alias 127.0.0.2 up
       - name: Suite of the client against ChromaDB
         run: CHROMA_LOCAL_ENGINE=ChromaDB SUITE_LOG=suite-chromadb.log bash build/client-suite.sh
       - name: Suite of the client against VecturaDB

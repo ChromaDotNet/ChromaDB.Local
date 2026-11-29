@@ -6,6 +6,7 @@
 # CLI 1.4.4, and from the features the server declares in the block server of pre-flight-checks, as VecturaDB does: against it they
 # expect the Search API, the sparse vectors, the fork of collections and SPANN, which a single Chroma server rejects.
 # Bash 3.2 too, as on macOS: the host writes to a file, and stops when the stop file appears.
+# On macOS, first: sudo ifconfig lo0 alias 127.0.0.2 up, for the tests of the client that redirect to that address.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 CLIENT_TAG=${CLIENT_TAG:-v2.23.1}
