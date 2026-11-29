@@ -50,7 +50,7 @@ An application references the package of an engine, which brings the base, Chrom
 | Package | Server | Executables |
 |---|---|---|
 | [ChromaDotNet.Local.ChromaDB](https://www.nuget.org/packages/ChromaDotNet.Local.ChromaDB) | Chroma 1.5.9 (the Chroma CLI 1.4.4) | the five platforms, in its runtime packages |
-| [ChromaDotNet.Local.VecturaDB](https://www.nuget.org/packages/ChromaDotNet.Local.VecturaDB) | [VecturaDB](https://github.com/VecturaDB/VecturaDB) 1.0.0-preview.3, compatible with the Chroma API, with sparse vectors, BM25, the Search API and collection fork | downloaded at the first start, from the GitHub release of VecturaDB |
+| [ChromaDotNet.Local.VecturaDB](https://www.nuget.org/packages/ChromaDotNet.Local.VecturaDB) | [VecturaDB](https://github.com/VecturaDB/VecturaDB) 1.0.0-preview.11, compatible with the Chroma API, with sparse vectors, BM25, the Search API and collection fork | downloaded at the first start, from the GitHub release of VecturaDB |
 
 The code is the same with each engine. [ChromaDotNet.Local](https://www.nuget.org/packages/ChromaDotNet.Local), the base, starts
 and stops the server, and downloads and checks the executables; it has no engine of its own. A library can reference the base
@@ -107,7 +107,7 @@ brings the executable into the output of the application that references it: the
 
 ## The download at the first start
 
-ChromaDotNet.Local.VecturaDB downloads the executable of its platform, about 50 MB, from the
+ChromaDotNet.Local.VecturaDB downloads the executable of its platform, about 80 to 100 MB, from the
 [GitHub release of VecturaDB](https://github.com/VecturaDB/VecturaDB/releases) of its version; ChromaDotNet.Local.ChromaDB does
 with `ChromaDotNetLocalChromaDBDownload`. The executable goes into a directory of the user, one for each engine and version. The
 engine package has the SHA-256 hash of each executable: the start checks the file after the download and before each start, and
@@ -128,7 +128,7 @@ executables, and a Sigstore signature and build provenance for each of them and 
 | `ChromaLocalOptions` | Default | |
 |---|---|---|
 | `Engine` | the engine package of the application | The engine of the server, when the application has the two. |
-| `DataPath` | a new temporary directory | Where the server keeps its data. The temporary directory is deleted at the stop; when the application is killed before, a later start with temporary data deletes it. On Windows, at most 206 characters with Chroma and 200 with VecturaDB; with an `ExecutablePath` and no engine package, 206. |
+| `DataPath` | a new temporary directory | Where the server keeps its data. The temporary directory is deleted at the stop; when the application is killed before, a later start with temporary data deletes it. On Windows, at most 206 characters, with either engine and with an `ExecutablePath` and no engine package. |
 | `Port` | a free port | The port on 127.0.0.1. |
 | `StartupTimeout` | 30 s | How long the start waits for `/api/v2/heartbeat`. |
 | `ShutdownTimeout` | 5 s | Linux and macOS: how long the stop waits after SIGTERM, before SIGKILL. |
@@ -181,7 +181,7 @@ Each package has a line of versions, with tags of its own:
 |---|---|---|
 | ChromaDotNet.Local | 1.5.9.1-preview.N | `v1.5.9.1-preview.N` |
 | ChromaDotNet.Local.ChromaDB and its runtime packages | the version of Chroma, then the revision of these packages: 1.5.9.1 has Chroma 1.5.9 (the Chroma CLI 1.4.4) | `chromadb-v1.5.9.1-preview.N` |
-| ChromaDotNet.Local.VecturaDB | the version of VecturaDB, then the revision of this package: 1.0.0-preview.3.1 has VecturaDB 1.0.0-preview.3 | `vecturadb-v1.0.0-preview.3.N` |
+| ChromaDotNet.Local.VecturaDB | the version of VecturaDB, then the revision of this package: 1.0.0-preview.11.1 has VecturaDB 1.0.0-preview.11 | `vecturadb-v1.0.0-preview.11.N` |
 
 The engines work with the base from 1.5.9.1-preview.7 to before 2.0.
 

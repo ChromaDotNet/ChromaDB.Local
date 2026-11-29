@@ -27,8 +27,8 @@
 		<AssemblyMetadata Include="ChromaDotNet.Local.ReleaseUri" Value="https://github.com/VecturaDB/VecturaDB/releases/download/$(VecturaDBTag)/" />
 		<AssemblyMetadata Include="ChromaDotNet.Local.CacheName" Value="vecturadb-$(VecturaDBTag)" />
 		<!-- On Windows, the longest data path with which VecturaDB writes the index of a collection, measured with this version: with
-		     201 characters its first write fails, in the compaction of the index. -->
-		<AssemblyMetadata Include="ChromaDotNet.Local.MaxWindowsDataPathLength" Value="200" />
+		     207 characters its first write fails with an error. -->
+		<AssemblyMetadata Include="ChromaDotNet.Local.MaxWindowsDataPathLength" Value="206" />
 	</ItemGroup>
 	<Target Name="AddVecturaDBExecutables" BeforeTargets="GetAssemblyAttributes">
 		<ItemGroup>

@@ -3,14 +3,13 @@
 # by default, from a clone in artifacts/client-<tag>, against a server started by ChromaDotNet.Local: the test host, an application
 # with the two engines, starts the one of CHROMA_LOCAL_ENGINE, ChromaDB by default or VecturaDB, and stops it at the end. The tests
 # take what the server supports from CHROMA_IMAGE: Chroma 1.5.9, also for VecturaDB, a fork of Chroma after 1.5.9 with the same
-# CLI 1.4.4. Three tests check that a single server rejects the Search API, the sparse vectors and the fork of collections, which only
-# Chroma Cloud had: VecturaDB has them, so they do not run against it, and the tests of ChromaDotNet.Local check them on VecturaDB
-# with what Chroma Cloud does (VecturaDBSearchTests, VecturaDBForkTests). Once the client takes what the server supports from the
-# block server of pre-flight-checks, and VecturaDB sends it, these three expect it on their own: then they run against VecturaDB too.
+# CLI 1.4.4, and from the features the server declares in the block server of pre-flight-checks, as VecturaDB does: against it they
+# expect the Search API, the sparse vectors, the fork of collections and SPANN, which a single Chroma server rejects.
 # Bash 3.2 too, as on macOS: the host writes to a file, and stops when the stop file appears.
+# On macOS, first: sudo ifconfig lo0 alias 127.0.0.2 up, for the tests of the client that redirect to that address.
 set -uo pipefail
 cd "$(dirname "$0")/.."
-CLIENT_TAG=${CLIENT_TAG:-v2.18.1}
+CLIENT_TAG=${CLIENT_TAG:-v2.23.1}
 export CHROMA_LOCAL_ENGINE=${CHROMA_LOCAL_ENGINE:-ChromaDB}
 # A clone for each tag: another tag never runs the clone of the one before.
 client=artifacts/client-$CLIENT_TAG
@@ -39,9 +38,7 @@ rss() {
 }
 echo "memory after the start: $(rss)"
 start=$(date +%s)
-filter=()
-[ "$CHROMA_LOCAL_ENGINE" = VecturaDB ] && filter=(--filter "FullyQualifiedName!~ApiV2CompleteTests.Search&FullyQualifiedName!~ApiV2CompleteTests.SchemaAndSparseVectors&FullyQualifiedName!~ApiV2CompleteTests.ForkAndIndexingStatus")
-CHROMA_TEST_URI="${uri%/}" CHROMA_IMAGE=chromadb/chroma:1.5.9 dotnet test "$client/ChromaDB.Client.Tests" -c Release ${filter[@]+"${filter[@]}"} "$@" > "$data/suite.log" 2>&1
+CHROMA_TEST_URI="${uri%/}" CHROMA_IMAGE=chromadb/chroma:1.5.9 dotnet test "$client/ChromaDB.Client.Tests" -c Release "$@" > "$data/suite.log" 2>&1
 suite=$?
 grep -E " error |^\s+Failed |Passed!|Failed!" "$data/suite.log"
 echo "suite seconds: $(( $(date +%s) - start )), exit code $suite"
