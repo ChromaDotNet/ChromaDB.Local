@@ -19,7 +19,7 @@ public sealed class ChromaLocalOptions
 	/// the server keeps its data in a new temporary directory, deleted when it stops; when the application is killed before, a later
 	/// start with temporary data deletes it.
 	/// One server at a time on a directory: a second start on it throws an <see cref="InvalidOperationException"/>.
-	/// On Windows the server works with a full path of at most 206 characters with Chroma, and 200 with VecturaDB: a longer one throws a
+	/// On Windows the server works with a full path of at most 206 characters, with Chroma as with VecturaDB: a longer one throws a
 	/// <see cref="PathTooLongException"/>. With an <see cref="ExecutablePath"/> and no engine package, the limit is that of Chroma.
 	/// </summary>
 	public string? DataPath { get; set; }
@@ -73,7 +73,7 @@ public sealed class ChromaLocalOptions
 
 	/// <summary>
 	/// The address the executable is downloaded from, like a mirror: the files of the release of the engine are taken by their names
-	/// under it, like <c>chromadb-linux-x64.gz</c> for ChromaDotNet.Local.ChromaDB and <c>chroma-linux-x86_64</c> for
+	/// under it, like <c>chromadb-linux-x64.gz</c> for ChromaDotNet.Local.ChromaDB and <c>vecturadb-linux-x86_64</c> for
 	/// ChromaDotNet.Local.VecturaDB. When it is <see langword="null"/>, the default, the release of the version of the engine package.
 	/// The hash in the engine package is checked anyway.
 	/// </summary>
