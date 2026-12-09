@@ -33,13 +33,15 @@ publish() {
     grep -E " error " /tmp/publish.log | sort -u; echo "publish failed: $project"; exit 1
   fi
 }
-# Starts the command, which writes "ready <pid>", kills it with SIGKILL, and looks at the server 3 seconds later.
+# Starts the command, which writes "ready <pid>", kills it with SIGKILL, and looks at the server 3 seconds later. Each probe has
+# an output file of its own, empty before the command starts: the "ready" of an earlier probe is never read.
 probe() {
   local name=$1; shift
-  "$@" > /tmp/probe.out 2>&1 & local app=$!
-  for _ in $(seq 1 600); do grep -q "^ready " /tmp/probe.out && break; kill -0 $app 2>/dev/null || break; sleep 0.1; done
-  local pid; pid=$(awk "/^ready / {print \$2}" /tmp/probe.out)
-  if [ -z "$pid" ]; then echo "FAIL $name: did not start: $(tail -3 /tmp/probe.out | tr "\n" " " | cut -c1-300)"; fails=$((fails + 1)); kill -9 $app 2>/dev/null; return; fi
+  local out; out=$(mktemp /tmp/probe.XXXXXX)
+  "$@" > "$out" 2>&1 & local app=$!
+  for _ in $(seq 1 600); do grep -q "^ready " "$out" && break; kill -0 $app 2>/dev/null || break; sleep 0.1; done
+  local pid; pid=$(awk "/^ready / {print \$2}" "$out")
+  if [ -z "$pid" ]; then echo "FAIL $name: did not start: $(tail -3 "$out" | tr "\n" " " | cut -c1-300)"; fails=$((fails + 1)); kill -9 $app 2>/dev/null; return; fi
   local parent; parent=$(cat /proc/$(awk "{print \$4}" /proc/$pid/stat)/comm)
   kill -9 $app; wait $app 2>/dev/null; sleep 3
   local alive=no; if kill -0 "$pid" 2>/dev/null; then alive=yes; kill -9 "$pid"; fi
